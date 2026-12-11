@@ -1,6 +1,6 @@
 """FC 온라인 — 축구 게임인가, 주식 게임인가? (2026-11 개편 · 7탭 · 가독성 우선 · MY CLUB WAR 대표 기획)
 
-01 개요·시장 · 02 BM 강점 · 03 유저 VOC 50 · 04 구단 가치 (CLUB CARE · CLUB REBUILD) · 05 MY CLUB WAR · 06 FAIR PLAY · 07 사업성·실행
+01 개요·시장 · 02 BM 강점 · 03 유저 VOC 50 · 04 구단 가치 (구단 가치 관리 · 구단 재건 지원) · 05 MY CLUB WAR · 06 FAIR PLAY · 07 사업성·실행
 - 사실·VOC·기획: data/fconline/fc2.json (이전 자료 fc.json 은 보존) · 계산: gamepulse/sim/fc_biz.py (정적 JS 와 같은 식)
 - 실제 화면: assets/fconline/*.jpg (작성자 캡처 · 계정 정보 블러) · 기획 화면은 HTML 콘셉트 (실제 게임 화면 아님)
 - 받지 못한 캡처는 '이미지 준비 중' 자리 (파일을 assets/fconline/ 에 넣으면 자동 표시)
@@ -65,8 +65,8 @@ def slot(name: str, label: str, cap: str = CAP, short: bool = False) -> str:
                                 f'<small>assets/fconline/{escape(name)}</small></div>')
 
 
-EFFECT = {"CLUB CARE": "급락 유저 <b>D30 잔존 · 기존 결제 유지</b> (검증 전)",
-          "CLUB REBUILD": "급락 유저 <b>D7·D30 유지 · 재건 완료</b> (검증 전)",
+EFFECT = {"구단 가치 관리": "급락 유저 <b>D30 잔존 · 기존 결제 유지</b> (검증 전)",
+          "구단 재건 지원": "급락 유저 <b>D7·D30 유지 · 재건 완료</b> (검증 전)",
           "MY CLUB WAR": "<b>신규 가입 → D30 정착</b> · 허용 CPA 안에서 (검증 전)",
           "FAIR PLAY": "<b>보정 승률 격차 축소 · 공정성 만족도</b> (검증 전)"}
 
@@ -253,7 +253,7 @@ def t3(d: dict) -> None:
 
 
 # ----------------------------------------------------------------------
-# 04 구단 가치 · CLUB CARE · CLUB REBUILD
+# 04 구단 가치 · 구단 가치 관리 · 구단 재건 지원
 def _care_mock(ca: dict, period: str) -> str:
     m = ca["mock"]
     s = m["periods"][period]
@@ -262,7 +262,7 @@ def _care_mock(ca: dict, period: str) -> str:
     tabs = "".join(f'<span class="{"on" if p == period else ""}">{p}</span>' for p in m["periods"])
     pl = "".join(f'<div><b>{escape(n)}</b><em class="{"up" if c.startswith("+") else "dn"}">{escape(c)}</em><small>{escape(w)}</small></div>'
                  for n, c, w in m["players"])
-    return mock("CLUB CARE · 구단 가치 대시보드 · 가상 수치",
+    return mock("구단 가치 관리 · 구단 가치 대시보드 · 가상 수치",
                 f'<div class="fx-care"><div class="fx-care-l"><div class="fx-tabs">{tabs}</div><b>내 구단 가치 · 최근 {period}</b>'
                 f'<div class="fx-spark">{bars}</div><small><b class="dn">{m["change"][period]}%</b> · 막대 = 일자별 구단 가치 (조 BP)</small>'
                 f'<div class="fx-care-pl">{pl}</div></div><div class="fx-care-r">'
@@ -283,7 +283,7 @@ def _rebuild_mock(rb: dict, opt: str) -> str:
     pitch = '<div class="fx-pitch">' + "".join(lines) + "</div>"
     a = fm[opt]
     dm = rb["demo"]
-    return mock("CLUB REBUILD · BEFORE & AFTER · 가상 사례",
+    return mock("구단 재건 지원 · BEFORE & AFTER · 가상 사례",
                 f'<div class="fx-rb"><div class="fx-rb-v"><div><span>기존 구단 가치</span><b>{dm["before"]}조 BP</b></div>'
                 f'<div><span>현재 구단 가치</span><b>{dm["now"]}조 BP</b></div><div><span>하락률</span><b class="dn">{(dm["now"] / dm["before"] - 1) * 100:.0f}%</b></div></div>'
                 f'<div class="fx-ba"><div><span>{escape(fm["before"]["name"])}</span>{pitch}</div>'
@@ -299,13 +299,13 @@ def t4(d: dict) -> None:
     ch = d["chain"]
     html('<div class="fx-chain2">' + "".join(
         f'<div class="{"care" if 1 <= k <= 3 else ("reb" if k >= 4 else "")}"><em>{k + 1}</em>{escape(s)}</div>' for k, s in enumerate(ch))
-         + '</div><div class="fx-zone"><span class="care">CLUB CARE · 예방 (2~4단계)</span><span class="reb">CLUB REBUILD · 재건 (5~8단계)</span></div>')
+         + '</div><div class="fx-zone"><span class="care">구단 가치 관리 · 예방 (2~4단계)</span><span class="reb">구단 재건 지원 · 재건 (5~8단계)</span></div>')
     cv = d["care_vs_rebuild"]
     col = lambda j: "".join(f"<dt>{escape(r[0])}</dt><dd>{escape(r[j])}</dd>" for r in cv[1:] if r[0] != "개입 시점")  # noqa: E731
     when = next(r for r in cv[1:] if r[0] == "개입 시점")
-    html('<div class="gb-flow-t fx-cvr-t">CARE는 예방, REBUILD는 회복 · 같은 복귀 이벤트가 아니다 <span class="ox-k mock">기획 시안</span></div>'
-         f'<div class="gb-vs fx-cvr2"><div><h5>CLUB CARE<small>{escape(cv[0][1])}</small></h5><span class="when">개입 · {escape(when[1])}</span><dl>{col(1)}</dl></div>'
-         f'<i>→</i><div class="b"><h5>CLUB REBUILD<small>{escape(cv[0][2])}</small></h5><span class="when">개입 · {escape(when[2])}</span><dl>{col(2)}</dl></div></div>')
+    html('<div class="gb-flow-t fx-cvr-t">구단 가치 관리는 예방, 구단 재건 지원은 회복 · 같은 복귀 이벤트가 아니다 <span class="ox-k mock">기획 시안</span></div>'
+         f'<div class="gb-vs fx-cvr2"><div><h5>구단 가치 관리<small>{escape(cv[0][1])}</small></h5><span class="when">개입 · {escape(when[1])}</span><dl>{col(1)}</dl></div>'
+         f'<i>→</i><div class="b"><h5>구단 재건 지원<small>{escape(cv[0][2])}</small></h5><span class="when">개입 · {escape(when[2])}</span><dl>{col(2)}</dl></div></div>')
     dv = d["value_demo"]
     xs = [p_[0] for p_ in dv["points"]]
     ys = [p_[1] for p_ in dv["points"]]
@@ -340,13 +340,13 @@ def t4(d: dict) -> None:
     ca = d["care"]
     h(f"{ca['name']} · {ca['slogan']}", "mock", num="04", name="개선 기획 A — PREVENTION · 구단 가치 관리",
       lead="내 선수단 전체 · 휴면 기간 포함 · 가격을 강제로 유지하지 않는다")
-    html(brief4(d, "CLUB CARE"))
+    html(brief4(d, "구단 가치 관리"))
     js("fccare")
     per = st.radio("기간", list(ca["mock"]["periods"]), horizontal=True, key="fc_care_p", index=1)
     html(_care_mock(ca, per))
     js_end()
-    with st.expander("기존 기능 vs CLUB CARE"):
-        table(["", "기존 기능 (이적시장·트렌드 센터)", "CLUB CARE"], [[f"<b>{escape(a)}</b>", escape(b), escape(c)] for a, b, c in ca["vs"]], cls="ox-mops")
+    with st.expander("기존 기능 vs 구단 가치 관리"):
+        table(["", "기존 기능 (이적시장·트렌드 센터)", "구단 가치 관리"], [[f"<b>{escape(a)}</b>", escape(b), escape(c)] for a, b, c in ca["vs"]], cls="ox-mops")
         st.caption(ca["vs_note"])
     with st.expander("기능 8개 · 운영진 경제 관리 6개 · 원칙 · KPI"):
         html(f'<ul class="ox-facts"><li><b>기능</b> · {dots(ca["features8"])}</li><li><b>운영 시장 관리</b> · {dots(ca["ops"])}</li>'
@@ -355,7 +355,7 @@ def t4(d: dict) -> None:
     rb = d["rebuild"]
     h(f"{rb['name']} · {rb['slogan']}", "mock", num="04", name="개선 기획 B — RECOVERY · 구단 재건",
       lead="이미 떠난 유저가 아니라, 급락 뒤 떠나기 전의 유저에게 먼저 다른 선택지를 준다")
-    html(brief4(d, "CLUB REBUILD"))
+    html(brief4(d, "구단 재건 지원"))
     js("fcrebuild")
     opt = st.radio("재건 방향", ["팀컬러 유지형", "신규 팀컬러 전환형"], horizontal=True, key="fc_rb_opt")
     html(_rebuild_mock(rb, "keep" if opt == "팀컬러 유지형" else "switch"))
@@ -778,7 +778,7 @@ def t7(d: dict) -> None:
         table(["전략", "핵심 KPI", "측정 대상", "기간", "계산 방식", "성공 판단"], [[f"<b>{escape(a)}</b>", *[escape(x) for x in r_]] for a, *r_ in d["kpis"]],
               cls="ox-mops")
     pr = d["priority"]
-    h("실행 우선순위 · CARE로 빠르게 검증하고 MY CLUB WAR로 키운다", "interp", lead=escape(pr["note"]))
+    h("실행 우선순위 · 구단 가치 관리로 빠르게 검증하고 MY CLUB WAR로 키운다", "interp", lead=escape(pr["note"]))
     with st.expander("실행 우선순위 평가표"):
         table(["전략", *pr["criteria"]], [[f"<b>{escape(a)}</b>", *[escape(x) for x in r_]] for a, *r_ in pr["rows"]], cls="ox-mops")
     h("로드맵 · 다음 단계로 가는 조건과 멈추는 조건", "mock", lead="기획 단계 로드맵 · 실제 개발 일정 아님")

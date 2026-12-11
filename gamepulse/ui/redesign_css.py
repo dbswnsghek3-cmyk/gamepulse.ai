@@ -293,7 +293,7 @@ OW_REDESIGN_CSS += """
 }
 """
 
-# 4차: RE:START 흐름도 · 번호 상자 화면 확대
+# 4차: 신규·복귀 유저 정착 전략 흐름도 · 번호 상자 화면 확대
 OW_REDESIGN_CSS += """
 .ox-route { display: grid; grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.2fr) auto minmax(0, 1fr); grid-template-rows: auto auto;
   gap: 0.4rem 0.6rem; align-items: center; margin: 0.4rem 0 1.4rem; }
@@ -725,7 +725,7 @@ OW_REDESIGN_CSS += """
 """
 
 
-# 13차-FC: MY CLUB WAR 순위표(엠블럼·트로피) · 기여도 카드 · 경쟁 점수 시상대 · CARE vs REBUILD · 대표 VOC 6건 (fx-* · FC 페이지에만 있음)
+# 13차-FC: MY CLUB WAR 순위표(엠블럼·트로피) · 기여도 카드 · 경쟁 점수 시상대 · 구단 가치 관리 vs 구단 재건 지원 · 대표 VOC 6건 (fx-* · FC 페이지에만 있음)
 OW_REDESIGN_CSS += """
 .fx-cvr-t { margin-top: 1.1rem; }
 .fx-cvr2 > i { font-size: 1.3rem; color: #16A34A; }

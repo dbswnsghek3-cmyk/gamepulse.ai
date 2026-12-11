@@ -1,8 +1,8 @@
 """FC 온라인 정적 사이트 위젯 — gamepulse/sim/fc_biz.py 와 같은 식의 JavaScript.
 
 fcvoc : VOC 50건 출처·주제·방향 필터 · 검색 (원문 링크 · 연결 기획)
-fccare : CLUB CARE 대시보드 7/30/90일 탭
-fcrebuild : CLUB REBUILD 유지형/전환형
+fccare : 구단 가치 관리 대시보드 7/30/90일 탭
+fcrebuild : 구단 재건 지원 유지형/전환형
 fcrival : MY CLUB WAR 라이벌 매치 선택 · 참여
 fcfandom : 팬덤 경쟁 점수 (fc_biz.fandom 과 같은 식)
 fcpower : BP 실질 구매력

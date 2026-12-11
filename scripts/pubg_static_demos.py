@@ -104,7 +104,7 @@ def demos(root: Path) -> dict[str, str]:
     data = json.dumps({"m": dm["rows"], "co": co, "bm": bm, "rm": rm, "sq": sq}, ensure_ascii=False).replace("</", "<\\/")
     hint = '<div class="hint">이 페이지에서 직접 조작 · 값을 바꾸면 바로 다시 계산 (JavaScript)</div>'
 
-    # A1 NEXT MATCH COACH
+    # A1 경기 후 맞춤형 피드백
     seg_s = "".join(f'<button type="button" data-k="{i}" aria-pressed="{str(i == 0).lower()}">{escape(x["label"])}</button>'
                     for i, x in enumerate(co))
     a1 = (f'<div class="pg-live a" data-pg-mount="mock" hidden><div class="seg-l">이번 경기 상황 (예시)</div><div class="seg" id="lvK-seg">{seg_s}</div>'

@@ -61,7 +61,7 @@ if page == "home":
 elif page == "assistant":
     assistant.render()
 elif page == "overwatch":
-    overwatch.render()  # PROJECT RE:START 전용 페이지 (v0.1 분석은 페이지 내 부록 탭으로 유지)
+    overwatch.render()  # 신규·복귀 유저 정착 전략 전용 페이지 (v0.1 분석은 페이지 내 부록 탭으로 유지)
 elif page == "pubg":
     pubg.render()       # PUBG: NEW START (v0.1 예시 분석은 game_page·games.py 에 보관, 메뉴에서는 제외)
 elif page == "fconline":

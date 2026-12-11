@@ -106,7 +106,7 @@ var badge='<span class="gp-badge k-mock">기획 시안</span>';
 function esc(s){{return String(s).replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
 function draw(){{
   var d=D[last], total=d['new'].length+d.changed.length+d.sys.length;
-  document.getElementById('oxAHead').innerHTML='<div class="ow-proto coral"><div class="ow-proto-bar"><span>RE:START 복귀 브리핑</span>'+badge+'</div>'
+  document.getElementById('oxAHead').innerHTML='<div class="ow-proto coral"><div class="ow-proto-bar"><span>신규·복귀 유저 정착 전략 복귀 브리핑</span>'+badge+'</div>'
     +'<div class="ow-proto-h">다시 오신 것을 환영합니다</div><div class="ow-proto-s">마지막 접속 이후 <b>'+total+'개</b>가 바뀌었습니다 · 예상 3분</div>'
     +'<div class="ow-proto-chips"><span>신규 영웅 '+d['new'].length+'</span><span>바뀐 영웅 '+d.changed.length+'</span><span>새 시스템 '+d.sys.length+'</span></div></div>';
   var b=document.getElementById('oxABody');
@@ -296,7 +296,7 @@ function draw(){{
   var days=[]; for(var d=0;d<=r.h;d++) days.push(d); var diff=r.dauN[r.h]-r.dauB[r.h];
   g('oxRet3T').textContent=r.h+'일차 DAU 차이 '+(diff>=0?'+':'−')+Math.round(Math.abs(diff)).toLocaleString('en-US')+'명 → DAU 대신 코호트 잔존율로 판단'; g('oxRet3U').textContent='명/일 · 세로축 0부터';
   var L=lay(); L.xaxis={{title:'코호트 유입 시작 후 경과일 (일)'}}; L.yaxis={{title:'DAU (명)',tickformat:',',rangemode:'tozero',range:[0,Math.max.apply(null,r.dauB.concat(r.dauN))*1.1]}};
-  Plotly.react('oxRet3',[{{x:days,y:r.dauB,name:'현재 · 대조군 (가정)',mode:'lines',line:{{color:GRAY,width:3}}}},{{x:days,y:r.dauN,name:'RE:START 적용 · 실험군 (가정)',mode:'lines',line:{{color:BLUE,width:2,dash:'dot'}}}}],L,P);
+  Plotly.react('oxRet3',[{{x:days,y:r.dauB,name:'현재 · 대조군 (가정)',mode:'lines',line:{{color:GRAY,width:3}}}},{{x:days,y:r.dauN,name:'신규·복귀 유저 정착 전략 적용 · 실험군 (가정)',mode:'lines',line:{{color:BLUE,width:2,dash:'dot'}}}}],L,P);
 }}
 document.querySelectorAll('#oxRetSet input').forEach(function(e){{e.addEventListener('input',draw);}});
 g('oxRetReset').addEventListener('click',function(){{F.forEach(function(f){{g('oxR_'+f[0]).value=DF[f[0]];}}); draw();}});

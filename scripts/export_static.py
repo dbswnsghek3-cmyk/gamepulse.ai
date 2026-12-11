@@ -56,7 +56,7 @@ SITE_URL = "https://dbswnsghek3-cmyk.github.io/gamepulse.ai/"
 KST = dt.timezone(dt.timedelta(hours=9))
 
 # (앱 페이지 id, 파일명, 메뉴 이름, 차트 기본 분류)
-PAGES = [("overwatch", "overwatch.html", "오버워치 · PROJECT RE:START", "real"),
+PAGES = [("overwatch", "overwatch.html", "오버워치 · 신규·복귀 유저 정착 전략", "real"),
          ("fconline", "fconline.html", "FC 온라인 · 축구 게임인가, 주식 게임인가?", "real"),
          ("pubg", "pubg.html", "PUBG · NEW START", "real"),
          ("dnf", "dnf.html", "던전앤파이터 · 노력은 남고, 성취는 이어져야 한다", "real")]
@@ -721,22 +721,22 @@ def page_html(title: str, desc: str, current: str, body: str, toc: list, charts:
 def index_html(gen: str) -> str:
     rs = json.loads((ROOT / "data" / "overwatch" / "restart.json").read_text(encoding="utf-8"))
     cards = [f'<a class="sx-card feature" href="overwatch.html"><div class="k">대표 프로젝트 · 실제 자료 기반</div>'
-             f'<h3>오버워치 · PROJECT RE:START</h3><p><b>{H.escape(rs["summary"]["headline"])}</b> — '
+             f'<h3>오버워치 · 신규·복귀 유저 정착 전략</h3><p><b>{H.escape(rs["summary"]["headline"])}</b> — '
              f'{H.escape(rs["cover"]["solution_sub"])}. 최신 한국어 게임 화면, 검증한 유저 의견 {OW_VERIFIED}건, 공식 업데이트·이용 지표를 근거로 '
              '개선안 A·B·C, 단계적 A/B 테스트, 가정 시뮬레이션까지 하나의 가정값으로 연결했습니다.</p></a>',
              '<a class="sx-card feature" href="pubg.html"><div class="k">두 번째 프로젝트 · 실제 자료 기반</div>'
              '<h3>PUBG · NEW START</h3><p><b>첫 치킨을 맛보기도 전에 떠나는 유저들. 그리고 돌아오지 않는 전우들.</b> — 신규 유저 정착(A 50%) · '
              '휴면 유저 복귀(B 40%) · BM 신뢰·수익성(C 10%). 공식 자료와 Steam 리뷰(신규 45건 · 복귀 21건, 별도 표본)를 근거로 '
-             '다음 경기 코치(NEXT MATCH COACH) 데모, 복귀 캠페인 «야, 배그 한 판 할래?» 광고 3종과 클릭 가능한 랜딩페이지, A/B 테스트 설계를 만들었습니다.</p></a>']
+             '경기 후 맞춤형 피드백 데모, 복귀 캠페인 «야, 배그 한 판 할래?» 광고 3종과 클릭 가능한 랜딩페이지, A/B 테스트 설계를 만들었습니다.</p></a>']
     cards.append('<a class="sx-card feature" href="fconline.html"><div class="k">세 번째 프로젝트 · 실제 자료 기반</div>'
                  '<h3>FC 온라인 · 축구 게임인가, 주식 게임인가?</h3><p><b>구단 가치 하락에 따른 이탈은 막고, 축구 팬덤으로 새 고객을 데려온다</b> — '
-                 'CLUB CARE · CLUB REBUILD (이탈 방지) · MY CLUB WAR «답답해서 내가 뛴다» (유럽 인기 구단 16개 가상 팬덤 챔피언십 · 우승 구단 홈경기 직관) · '
+                 '구단 가치 관리 · 구단 재건 지원 (이탈 방지) · MY CLUB WAR «답답해서 내가 뛴다» (유럽 인기 구단 16개 가상 팬덤 챔피언십 · 우승 구단 홈경기 직관) · '
                  'FAIR PLAY (키보드·패드 경쟁 환경). 공식 배너·작성자 캡처·UEFA 등록 명단·VOC 50건을 근거로 했습니다.</p></a>')
     dn = json.loads((ROOT / "data" / "dnf" / "dnf.json").read_text(encoding="utf-8"))
     cards.append('<a class="sx-card feature" href="dnf.html"><div class="k">네 번째 프로젝트 · 실제 자료 기반</div>'
                  f'<h3>던전앤파이터 · 노력은 남고, 성취는 이어져야 한다</h3><p><b>어려운 콘텐츠를 깨도 운에 갈리는 보상 · 다음 시즌으로 이어지는 성취</b> — '
                  '공식 공지·가이드, 10/27 D-Note Live 보도, 공개 VOC 130건(유튜브·공식 게시판·인벤·디시), 현역 이용자 인터뷰를 근거로 '
-                 'PROJECT ACHIEVEMENT(50%) · SEASON LEGACY(30%) · DNF RE:TRUST(20%)와 누적 보장 보상 시뮬레이터를 만들었습니다.</p></a>')
+                 '성장·성취 경험 개선(50%) · SEASON LEGACY(30%) · DNF RE:TRUST(20%)와 누적 보장 보상 시뮬레이터를 만들었습니다.</p></a>')
     for pid, f, name, _ in PAGES[4:]:
         one = GAMES[pid].get("one_liner", "") if pid in GAMES else {
             "home": "프로젝트 소개 · 4개 게임 핵심 문제 · 사업PM 어시스턴트 바로가기",
@@ -780,7 +780,7 @@ def check(files: list[Path]) -> list[str]:
         tech = [h for h in heads if h in ("계열", "x", "y", "value", "category", "ID")]
         if tech:
             problems.append(f"{f.name}: 기술 변수명 열 제목 {sorted(set(tech))}")
-        if f.name == "overwatch.html":  # RE:START 단일 프로젝트 · 과거(v0.1) 분석이 공개 본문에 다시 들어오면 실패
+        if f.name == "overwatch.html":  # 신규·복귀 유저 정착 전략 단일 프로젝트 · 과거(v0.1) 분석이 공개 본문에 다시 들어오면 실패
             for k in LEGACY_OW:
                 if k in s:
                     problems.append(f"{f.name}: 과거 분석 문구 '{k}' 노출")

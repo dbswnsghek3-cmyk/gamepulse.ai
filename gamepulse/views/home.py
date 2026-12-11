@@ -53,19 +53,19 @@ def _games() -> list[dict]:
     ow, pb, fc, dn = load("overwatch/restart.json"), load("pubg/newstart.json"), load("fconline/fc.json"), load("dnf/dnf.json")
     ow_img, ow_blur = _ow_image()
     return [
-        {"id": "overwatch", "name": "오버워치", "proj": "PROJECT RE:START", "img": ow_img, "png": False, "blur": ow_blur,
+        {"id": "overwatch", "name": "오버워치", "proj": "신규·복귀 유저 정착 전략", "img": ow_img, "png": False, "blur": ow_blur,
          "credit": "실제 게임 화면 · 작성자 캡처", "problem": "신규·복귀 유저의 학습 부담 · 영웅별 스킨 상품 차이와 고정형 묶음의 선택권 한계",
-         "answer": "복귀율: PROJECT RE:START (복귀 브리핑 → 첫 10경기 미션 → 전투 학습 카드) · 매출: YOUR HERO · YOUR CHOICE",
+         "answer": "복귀율: 신규·복귀 유저 정착 전략 (복귀 브리핑 → 첫 10경기 미션 → 전투 학습 카드) · 매출: YOUR HERO · YOUR CHOICE",
          "kpi": "복귀 D7 잔존율 · 패키지 구매 전환율 · 평균 결제 금액"},
         {"id": "fconline", "name": "FC 온라인", "proj": "축구 게임인가, 주식 게임인가?", "img": "assets/fconline/main_screen.jpg", "png": False, "blur": (),
-         "credit": "실제 게임 메인 화면 · 작성자 캡처", "problem": "구단 가치 하락에 따른 이탈은 막고, 국내 축구 팬덤으로 새 고객을 데려온다", "answer": "CLUB CARE · CLUB REBUILD (이탈 방지) · MY CLUB WAR «답답해서 내가 뛴다» (유럽 인기 구단 16개 가상 팬덤 챔피언십) · FAIR PLAY (조작 환경)",
+         "credit": "실제 게임 메인 화면 · 작성자 캡처", "problem": "구단 가치 하락에 따른 이탈은 막고, 국내 축구 팬덤으로 새 고객을 데려온다", "answer": "구단 가치 관리 · 구단 재건 지원 (이탈 방지) · MY CLUB WAR «답답해서 내가 뛴다» (유럽 인기 구단 16개 가상 팬덤 챔피언십) · FAIR PLAY (조작 환경)",
          "kpi": "급락 유저 D30 · 결제 유지율 · 신규 가입 CAC · 캠페인 ROI"},
         {"id": "pubg", "name": "PUBG", "proj": "NEW START", "img": "assets/pubg/brand/pubg_logo.png", "png": True, "blur": (),
-         "credit": "로고 © KRAFTON", "problem": pb["cover"]["copy"], "answer": "다음 경기 코치(NEXT MATCH COACH)로 신규 정착 + 복귀 캠페인 «야, 배그 한 판 할래?»는 디지털 파일럿부터",
+         "credit": "로고 © KRAFTON", "problem": pb["cover"]["copy"], "answer": "경기 후 맞춤형 피드백로 신규 정착 + 복귀 캠페인 «야, 배그 한 판 할래?»는 디지털 파일럿부터",
          "kpi": "신규 D7 · 순증 D30 재정착 유저당 비용"},
         {"id": "dnf", "name": "던전앤파이터", "proj": "노력은 남고, 성취는 이어져야 한다", "img": dn["cover"]["logo"] if "/" in dn["cover"]["logo"] else f"assets/dnf/{dn['cover']['logo']}",
          "png": True, "blur": (), "credit": "로고 © NEOPLE", "problem": "어려운 콘텐츠를 깨도 보상이 운에 갈리고, 다음 시즌으로 이어지는 성취가 약하다",
-         "answer": "PROJECT ACHIEVEMENT(누적 보장) 50% · SEASON LEGACY 30% · DNF RE:TRUST 20% — 확률 보상은 유지하고 노력이 쌓이게", "kpi": "레이드 재참여율 · 장기 미획득 비율 · 신규 시즌 접속률 · 운영 만족도"},
+         "answer": "성장·성취 경험 개선(누적 보장) 50% · SEASON LEGACY 30% · DNF RE:TRUST 20% — 확률 보상은 유지하고 노력이 쌓이게", "kpi": "레이드 재참여율 · 장기 미획득 비율 · 신규 시즌 접속률 · 운영 만족도"},
     ]
 
 

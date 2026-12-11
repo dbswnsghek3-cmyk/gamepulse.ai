@@ -1,4 +1,4 @@
-"""오버워치 정적 사이트용 JavaScript 데모 — YOUR CHOICE 패키지 · 신규 스킨+RE:START 손익 시뮬레이터.
+"""오버워치 정적 사이트용 JavaScript 데모 — YOUR CHOICE 패키지 · 신규 스킨+신규·복귀 유저 정착 전략 손익 시뮬레이터.
 
 Streamlit 화면의 ox-js-start ~ ox-js-end 구역을 이 HTML 로 바꾼다 (export_static.overwatch_body).
 가정값·필드·프리셋은 data/overwatch/business.json, 계산식은 gamepulse/sim/ow_business.py 와 같은 순서로 옮겼다.

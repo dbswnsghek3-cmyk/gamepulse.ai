@@ -234,7 +234,7 @@ def t4(d: dict, old: dict) -> None:
 
 def _ach_ui() -> str:
     cells = "".join(f'<i class="{"on" if k < 14 else ""}"></i>' for k in range(20))
-    return mock("PROJECT ACHIEVEMENT · 레이드 클리어 결과 · 가상 기획 UI (실제 던파 화면 아님)", (
+    return mock("성장·성취 경험 개선 · 레이드 클리어 결과 · 가상 기획 UI (실제 던파 화면 아님)", (
         '<div class="df2-ach"><div class="df2-ach-l"><span>무너진 성자 미카엘라 · 하드</span><b>클리어 · 29분 26초</b>'
         '<div class="df2-ach-r"><em>이번 보상</em><p>여명의 빛망울 ×180 · 서약 결정 ×2 <small>(확률 보상 · 기존과 동일)</small></p></div></div>'
         f'<div class="df2-ach-m"><span>누적 진행도 · 목표: 축성 업그레이드 재료</span><div class="df2-cells">{cells}</div>'

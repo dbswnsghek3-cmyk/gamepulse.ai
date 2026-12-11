@@ -1,4 +1,4 @@
-"""PROJECT RE:START KPI 시뮬레이터 (순수 계산 함수).
+"""신규·복귀 유저 정착 전략 KPI 시뮬레이터 (순수 계산 함수).
 
 ⚠ 모든 입력값과 결과는 가정에 따른 가상 시뮬레이션이며, 실제 오버워치 성과가 아닙니다.
 
@@ -279,6 +279,6 @@ def run(inp: SimInput) -> SimResult:
     days = np.arange(inp.horizon + 1)
     dau = pd.concat([
         pd.DataFrame({"day": days, "scenario": "현재 가정", "dau": _dau_series(inp.cohorts, rates_base, inp)}),
-        pd.DataFrame({"day": days, "scenario": "RE:START 적용 가정", "dau": _dau_series(inp.cohorts, rates_new, inp)}),
+        pd.DataFrame({"day": days, "scenario": "신규·복귀 유저 정착 전략 적용 가정", "dau": _dau_series(inp.cohorts, rates_new, inp)}),
     ])
     return SimResult(retention, funnel, pcbang, dau, costs, warnings, leading)

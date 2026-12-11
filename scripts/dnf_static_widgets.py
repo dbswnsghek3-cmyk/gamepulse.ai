@@ -1,6 +1,6 @@
 """정적 보고서(GitHub Pages)용 던파 시뮬레이터 2종 — gamepulse/sim/dnf_biz.py 와 같은 식 · gamepulse/views/dnf.py 의 결과 마크업과 같다.
 
-dfreward : PROJECT ACHIEVEMENT 누적 보장 보상 (동적 계획법)
+dfreward : 성장·성취 경험 개선 누적 보장 보상 (동적 계획법)
 dfgold   : ARAD CARE 수리 지원 · 순골드 공급
 """
 

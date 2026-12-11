@@ -1,4 +1,4 @@
-"""오버워치 페이지 — PROJECT RE:START (채용 담당자가 3~5분 안에 핵심을 보도록 구성).
+"""오버워치 페이지 — 신규·복귀 유저 정착 전략 (채용 담당자가 3~5분 안에 핵심을 보도록 구성).
 
 구성
 - 표지: 제목 → 핵심 문제 → 핵심 해결 큰 카드 → 01~06 이동 메뉴 → 최신 영웅 선택 화면(크게)
@@ -46,7 +46,7 @@ from gamepulse.views import game_page
 from gamepulse.views.deep_dives import DEEP_DIVES
 
 SECTIONS = [("01", "개요·핵심 문제", "섹션 01·02"), ("02", "게임 화면·VOC", "섹션 03·04"),
-            ("03", "PROJECT RE:START", "섹션 05"), ("04", "기존 스킨 BM", "섹션 06"),
+            ("03", "신규·복귀 유저 정착 전략", "섹션 05"), ("04", "기존 스킨 BM", "섹션 06"),
             ("05", "신규 BM 제안", "섹션 07·08"), ("06", "KPI·사업성", "섹션 09"),
             ("07", "최종 판단", "섹션 10")]
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -628,7 +628,7 @@ def _proto_a_body(heroes: dict, tl: pd.DataFrame) -> None:
     total = len(new) + len(changed) + len(sys_rows)
     step = st.session_state.get("ow_a_step", 0)
 
-    html(f'<div class="ow-proto coral"><div class="ow-proto-bar"><span>RE:START 복귀 브리핑</span>{b_mock()}</div>'
+    html(f'<div class="ow-proto coral"><div class="ow-proto-bar"><span>신규·복귀 유저 정착 전략 복귀 브리핑</span>{b_mock()}</div>'
          f'<div class="ow-proto-h">다시 오신 것을 환영합니다</div>'
          f'<div class="ow-proto-s">마지막 접속 이후 <b>{total}개</b>가 바뀌었습니다 · 예상 3분</div>'
          f'<div class="ow-proto-chips"><span>신규 영웅 {len(new)}</span><span>바뀐 영웅 {len(changed)}</span><span>새 시스템 {len(sys_rows)}</span></div></div>')
@@ -895,7 +895,7 @@ def _official_detail(rs: dict, kp: dict) -> None:
         f'<div class="ow-tl"><div class="ow-tl-d">{escape(o["date"])}</div><div class="ow-tl-t">{escape(o["title"])}</div>'
         f'<div class="ow-tl-b">{escape(o["fact"])}</div><div class="ow-tl-s">{link(o["url"], "공식 원문")}</div></div>'
         for o in rs["official"]) + "</div>")
-    note("RE:START는 기존 지원을 대체하지 않고 보완한다.")
+    note("신규·복귀 유저 정착 전략은 기존 지원을 대체하지 않고 보완한다.")
     table(["기능", "한계 또는 확인이 필요한 부분"], [[escape(o["title"]), escape(o["limit"])] for o in rs["official"]])
     st.markdown("**역할 구분** — 넥슨: 한국 PC 버전(Steam 제외) 퍼블리싱·라이브 운영·PC방 / 블리자드: 게임 개발·글로벌 운영·Steam·콘솔")
     src = {x["id"]: x for x in kp["sources"]}
@@ -946,7 +946,7 @@ def _priority_detail(rs: dict, plan: dict) -> None:
     cmp_ = rs["comparison"]
     df = pd.DataFrame(cmp_["criteria"])
     fig = go.Figure()
-    fig.add_bar(y=df["name"], x=df["restart"], name="RE:START (제안)", orientation="h", marker_color=C_TREAT,
+    fig.add_bar(y=df["name"], x=df["restart"], name="신규·복귀 유저 정착 전략 (제안)", orientation="h", marker_color=C_TREAT,
                 text=[f"{v}점" for v in df["restart"]], textposition="outside", cliponaxis=False)
     fig.add_bar(y=df["name"], x=df["alt"], name=f"{cmp_['alt_name']} (대안)", orientation="h", marker_color=C_CTRL,
                 text=[f"{v}점" for v in df["alt"]], textposition="outside", cliponaxis=False)
@@ -954,11 +954,11 @@ def _priority_detail(rs: dict, plan: dict) -> None:
     fig.update_yaxes(autorange="reversed", automargin=True, title="")
     fig.update_xaxes(range=[0, 5.8], dtick=1, title="유리함 (점)")
     tot_r, tot_a = int(df["restart"].sum()), int(df["alt"].sum())
-    ox_chart_card(fig, key="cmp", kind="interp", title=f"RE:START {tot_r}점 vs {cmp_['alt_name']} {tot_a}점 → 선택 자유를 지키는 안",
+    ox_chart_card(fig, key="cmp", kind="interp", title=f"신규·복귀 유저 정착 전략 {tot_r}점 vs {cmp_['alt_name']} {tot_a}점 → 선택 자유를 지키는 안",
                unit="1~5점 · 높을수록 유리 · 파랑 = 제안안", kpis=[], analysis="", decision="",
                basis="같은 5개 기준·같은 척도 · 정성 평가", height=380, cols=("평가 기준", "점수 (1~5점)"), series="안")
     st.caption(cmp_["alt_desc"] + " · " + cmp_["note"])
-    table(["기준", "RE:START", cmp_["alt_name"], "근거"],
+    table(["기준", "신규·복귀 유저 정착 전략", cmp_["alt_name"], "근거"],
           [[escape(c["name"]), str(c["restart"]), str(c["alt"]), escape(c["why"])] for c in cmp_["criteria"]])
 
 
@@ -1115,11 +1115,11 @@ def _sim_results(rs: dict, plan: dict, x: dict) -> None:
                unit="신규 접속 대비 % · 회색 = 대조군, 파랑 = 실험군", kpis=[], analysis="", decision="",
                basis=f"신규 {f_total:,}명(가정) · KPI와 같은 대상", height=400, cols=("단계", "신규 접속 대비 (%)"), series="그룹")
     dd = res.dau.pivot(index="day", columns="scenario", values="dau")
-    dau_b, dau_n = dd.iloc[-1]["현재 가정"], dd.iloc[-1]["RE:START 적용 가정"]
+    dau_b, dau_n = dd.iloc[-1]["현재 가정"], dd.iloc[-1]["신규·복귀 유저 정착 전략 적용 가정"]
     fig = go.Figure()
     cur, app = res.dau[res.dau["scenario"] == "현재 가정"], res.dau[res.dau["scenario"] != "현재 가정"]
     fig.add_scatter(x=cur["day"], y=cur["dau"], name="현재 · 대조군 (가정)", line=dict(color=C_CTRL, width=3))
-    fig.add_scatter(x=app["day"], y=app["dau"], name="RE:START 적용 · 실험군 (가정)", line=dict(color=C_TREAT, width=2, dash="dot"))
+    fig.add_scatter(x=app["day"], y=app["dau"], name="신규·복귀 유저 정착 전략 적용 · 실험군 (가정)", line=dict(color=C_TREAT, width=2, dash="dot"))
     fig.update_yaxes(title="DAU (명)", tickformat=",", rangemode="tozero", range=[0, res.dau["dau"].max() * 1.1])
     fig.update_xaxes(title="코호트 유입 시작 후 경과일 (일)")
     ox_chart_card(fig, key="dau", kind="sim", title=f"{x['horizon']}일차 DAU 차이 {dau_n - dau_b:+,.0f}명 → DAU 대신 코호트 잔존율로 판단",
@@ -1288,7 +1288,7 @@ def _biz_charts(sim: dict, r: dict) -> None:
 
 # ======================================================================
 # 2026-11 최종 구성: 10개 섹션을 7개 탭에 순서대로 배치
-#   01 개요·핵심 문제(01·02) · 02 게임 화면·VOC(03·04) · 03 RE:START(05) · 04 기존 스킨 BM(06)
+#   01 개요·핵심 문제(01·02) · 02 게임 화면·VOC(03·04) · 03 신규·복귀 유저 정착 전략(05) · 04 기존 스킨 BM(06)
 #   05 신규 BM(07·08) · 06 KPI·사업성(09) · 07 최종 판단(10)
 def h(title: str, kind: str = "", lead: str = "", num: str = "", name: str = "") -> None:
     """결론형 섹션 제목 · num/name 이 있으면 '01 서비스 및 분석 개요' 번호 줄을 위에 붙인다."""
@@ -1355,7 +1355,7 @@ def summary_rows(rs: dict, ops: pd.DataFrame, plan: dict, bz: dict) -> list[tupl
     return [
         ("핵심 문제", "① 신규·복귀 유저의 학습 부담 ② 영웅별 스킨 상품 수 차이와 고정형 묶음의 선택권 한계"),
         ("주요 근거", f"유저 의견 {len(v)}건 중 {_learn(v)}건 학습·적응 어려움 · 공식 영웅 54명 · 캡처: 키리코 스킨 11종 vs 메르시 25종"),
-        ("복귀율 전략", "PROJECT RE:START: 복귀 브리핑 → 첫 10경기 미션 → 전투 학습 카드"),
+        ("복귀율 전략", "신규·복귀 유저 정착 전략: 복귀 브리핑 → 첫 10경기 미션 → 전투 학습 카드"),
         ("매출 전략", "YOUR HERO (유저 참여형 스킨 제작) · YOUR CHOICE (선택형 스킨 패키지)"),
         ("마케팅", "휴면 복귀 캠페인 · YOUR HERO 투표 캠페인 · YOUR CHOICE 출시 프로모션 · 선호 영웅 맞춤 노출 · 시즌 패키지 (기획 시안)"),
         ("핵심 KPI", f"복귀 D7 +{mde:.1f}%p · 패키지 구매 전환율 · 평균 결제 금액 · 개별 스킨 매출 잠식"),
@@ -1401,7 +1401,7 @@ def _cover(bz: dict, heroes: dict) -> None:
             if lg.is_file() else "")
     html(f'<div class="owx-hero ox-cover">{logo}<div class="owx-t"><div class="ow-cover-t">OVERWATCH · 사업PM 분석</div>'
          '<div class="owx-q" role="heading" aria-level="1">진입장벽은 낮추고,<br>스킨 선택권은 넓힌다</div>'
-         '<div class="ox-tracks"><span><b>복귀율</b>신규·복귀 유저 진입장벽 → PROJECT RE:START</span>'
+         '<div class="ox-tracks"><span><b>복귀율</b>신규·복귀 유저 진입장벽 → 신규·복귀 유저 정착 전략</span>'
          '<span><b>매출</b>스킨 중심 BM → YOUR HERO · YOUR CHOICE</span></div></div></div>')
 
 
@@ -1416,7 +1416,7 @@ def _t1_overview(rs: dict, ops: pd.DataFrame, plan: dict, bz: dict, heroes: dict
            (f"{len(rs['official'])}건", "확인한 공식 업데이트", "real"),
            ("13장", "작성자 게임 캡처 (영웅·상점·스킨·전투)", "real")])
     table(["구분", "문제", "제안", "판단 지표"], [
-        ["<b>복귀율</b>", "신규·복귀 유저의 학습 부담", "PROJECT RE:START", f"복귀 D7 잔존율 (목표 +{plan['seg']['복귀']['mde']['D7']:.1f}%p)"],
+        ["<b>복귀율</b>", "신규·복귀 유저의 학습 부담", "신규·복귀 유저 정착 전략", f"복귀 D7 잔존율 (목표 +{plan['seg']['복귀']['mde']['D7']:.1f}%p)"],
         ["<b>매출</b>", "영웅별 상품 차이 · 고정형 묶음", "YOUR HERO · YOUR CHOICE", "패키지 구매 전환율 · 평균 결제 금액"],
     ], cls="ox-two")
 
@@ -1497,17 +1497,17 @@ def _t2_screens_voc(rs: dict, kp: dict, steam: pd.DataFrame, pc: pd.DataFrame, o
 
 
 # ----------------------------------------------------------------------
-# 탭 03 · 섹션 05 PROJECT RE:START
+# 탭 03 · 섹션 05 신규·복귀 유저 정착 전략
 def _t3_restart(rs: dict, ops: pd.DataFrame, heroes: dict, tl: pd.DataFrame, statuses: dict, plan: dict) -> None:
     v = ops[ops["verified"]]
     cc = code_counts(v)
-    h("신규와 복귀를 나눠, 필요한 것만 먼저 보여 준다", "mock", num="05", name="신규·복귀 유저 개선 전략 — PROJECT RE:START",
+    h("신규와 복귀를 나눠, 필요한 것만 먼저 보여 준다", "mock", num="05", name="신규·복귀 유저 정착 전략",
       lead="영웅·밸런스·매칭은 그대로 · 모든 안내는 끌 수 있다")
     html(brief_html("복귀 메인 화면에 <b>변경점 안내가 없고</b>, 신규는 무엇부터 익힐지 모른다",
                     f"검증 의견 {len(v)}건 중 <b>{_learn(v)}건</b>이 학습·적응 어려움 · 영웅 54명 · 1명당 설명 10개",
                     "신규·복귀를 나눠 <b>복귀 브리핑 · 전투 학습 카드 · 첫 10경기 미션</b>",
                     f"복귀 D7 잔존율 <b>+{plan['seg']['복귀']['mde']['D7']:.1f}%p</b> 목표 (가정 · A/B로 검증)",
-                    name="PROJECT RE:START", tag="기획 시안"))
+                    name="신규·복귀 유저 정착 전략", tag="기획 시안"))
     html(flow_html([("접속 · 복귀 판별", "90일 이상 미접속 = 복귀 · 신규는 C로"), ("A 복귀 브리핑", "마지막 접속 이후 바뀐 것만 3분"),
                     ("추천 영웅", "하던 역할 기준 1~2명 · 연습장 바로가기"), ("C 첫 10경기 미션", "역할·기술 → 상대 대응 → 팀 플레이 (복귀는 선택)"),
                     ("B 전투 학습 카드", "경기 후 어려웠던 상대의 대처법")],
@@ -1665,7 +1665,7 @@ def _t6_business(rs: dict, plan: dict, bz: dict) -> None:
         f'<div><b>{escape(m["name"])}</b><span>{escape(m["target"])} → <em>{escape(m["goal"])}</em></span><small>KPI {escape(m["kpi"])}</small></div>'
         for m in mo["items"]) + "</div>")
     gt = bz["gtm"]
-    with st.expander("전략별 실행 방식 · 제안별 타깃·마케팅 채널·목표 KPI (RE:START · YOUR CHOICE · YOUR HERO)"):
+    with st.expander("전략별 실행 방식 · 제안별 타깃·마케팅 채널·목표 KPI (신규·복귀 유저 정착 전략 · YOUR CHOICE · YOUR HERO)"):
         table(["전략", "실행 방식", "타깃 유저", "개선 목표", "측정 KPI"],
               [[f"<b>{escape(m['name'])}</b>", escape(m["how"]), escape(m["target"]), f"<b>{escape(m['goal'])}</b>", escape(m["kpi"])]
                for m in mo["items"]], cls="ox-mops")
@@ -1678,8 +1678,8 @@ def _t6_business(rs: dict, plan: dict, bz: dict) -> None:
     kpi_box = st.expander("판단 KPI · 복귀율과 매출은 따로 본다 (07 최종 판단표와 같은 기준)")
     with kpi_box:
       table(["트랙", "지표", "기준", "판단"], [
-        ["<b>복귀율</b> · RE:START A", "복귀 D7 잔존율", f"{rr['base']['D7']:.0f}% → {rr['base']['D7'] + rr['mde']['D7']:.0f}% (목표·가정 +{rr['mde']['D7']:.1f}%p)", "95% 신뢰구간 하한 &gt; 0 이고 목표 이상이면 확대"],
-        ["<b>복귀율</b> · RE:START C", "신규 D7 잔존율", f"{nw['base']['D7']:.0f}% → {nw['base']['D7'] + nw['mde']['D7']:.0f}% (목표·가정 +{nw['mde']['D7']:.1f}%p)", "A 결과 후 실험 2로 판정"],
+        ["<b>복귀율</b> · 신규·복귀 유저 정착 전략 A", "복귀 D7 잔존율", f"{rr['base']['D7']:.0f}% → {rr['base']['D7'] + rr['mde']['D7']:.0f}% (목표·가정 +{rr['mde']['D7']:.1f}%p)", "95% 신뢰구간 하한 &gt; 0 이고 목표 이상이면 확대"],
+        ["<b>복귀율</b> · 신규·복귀 유저 정착 전략 C", "신규 D7 잔존율", f"{nw['base']['D7']:.0f}% → {nw['base']['D7'] + nw['mde']['D7']:.0f}% (목표·가정 +{nw['mde']['D7']:.1f}%p)", "A 결과 후 실험 2로 판정"],
         ["<b>매출</b> · YOUR CHOICE", "패키지 구매 전환율 · 평균 결제 금액", "판매 테스트의 기준값 확인 후 목표 설정", "개별 스킨 잠식을 빼고도 순증일 때 확대"],
         ["<b>매출</b> · YOUR HERO", "투표 참여율 · 참여 유저 구매 전환율", "투표 파일럿의 기준값 확인 후 목표 설정", "제작 비용 대비 예상 수익이 남을 때 제작"],
       ], cls="ox-kpit")
@@ -1859,7 +1859,7 @@ def _biz_sim(bz: dict) -> None:
         table(["단계", "계산", "현재 값"], biz_steps(r))
         st.markdown("- 기간: 매출·ARPPU·비용 모두 **분기(91일)** 기준\n"
                     "- 수수료는 유저 결제액(스킨 순증 매출 + 잔존 추가 매출)에만 적용하고, 비용에는 적용하지 않는다\n"
-                    "- 잔존 추가 매출은 스킨 매출과 따로 계산한다 (스킨 구매 여부와 무관한 RE:START 잔존 효과)\n"
+                    "- 잔존 추가 매출은 스킨 매출과 따로 계산한다 (스킨 구매 여부와 무관한 신규·복귀 유저 정착 전략 잔존 효과)\n"
                     "- D30 잔존 유저는 D7 잔존 유저에 포함되므로 D7·D30을 더하지 않는다 · D7까지만 남은 유저는 분기 중 30일만 활성으로 본다\n"
                     "- 손익분기 구매 전환율은 위 이익 계산식에서 이익 = 0 이 되는 전환율을 직접 푼 값이다")
     html('<div class="ox-js-end"></div>')
@@ -1890,7 +1890,7 @@ def _t7_plan(rs: dict, g: dict, statuses: dict, plan: dict, ops: pd.DataFrame, b
          '로 높다. 신규 스킨 제작비가 들지 않는 YOUR CHOICE로 먼저 매출을 확인하고, YOUR HERO 투표로 수요를 본 뒤 제작한다.</p></div></div>')
     with st.expander("확대·중단 조건표"):
         table(["실행 전략", "핵심 KPI", "기대 효과 (검증 전)", "확대 조건", "중단 · 보류 조건"], [
-            ["<b>PROJECT RE:START</b><br><small>A 복귀 브리핑부터</small>", f"복귀 D7 잔존율 (목표 +{r['mde']['D7']:.1f}%p · 가정)",
+            ["<b>신규·복귀 유저 정착 전략</b><br><small>A 복귀 브리핑부터</small>", f"복귀 D7 잔존율 (목표 +{r['mde']['D7']:.1f}%p · 가정)",
              "복귀 첫 주 적응 · 잔존 개선", f"D7 효과의 95% 신뢰구간 하한 &gt; 0 이고 목표 이상 → C·B 확대",
              "재실험에도 효과 없음 · 불만·신고율 유의 증가"],
             ["<b>① YOUR CHOICE</b><br><small>기존 스킨 활용 테스트</small>", "패키지 구매 전환율 · 평균 결제 금액",
@@ -1909,7 +1909,7 @@ def _t7_plan(rs: dict, g: dict, statuses: dict, plan: dict, ops: pd.DataFrame, b
         f'<div><em>{escape(st_["no"])}</em><b>{escape(st_["name"])}</b><small>{escape(st_["why"])}</small>'
         '<ol>' + "".join(f"<li>{escape(x)}</li>" for x in st_["steps"]) + "</ol>"
         f'<p><span>다음 단계 조건</span>{escape(st_["gate"])}</p></div>' for st_ in rm["stages"]) + "</div>")
-    h(f"RE:START 파일럿 일정 · 준비 2주 + 운영 {sc['decision']}주")
+    h(f"신규·복귀 유저 정착 전략 파일럿 일정 · 준비 2주 + 운영 {sc['decision']}주")
     weeks = [("준비", "-2~0주", "이벤트 로그 · 실험 배정 · 기능 스위치 · CS 문구"),
              ("실험 1", f"{sc['e1_assign'][0]}~{sc['e1_assign'][1]}주", "A 복귀 브리핑 배정 (복귀 유저 50:50)"),
              ("실험 2", f"{sc['e2_assign'][0]}~{sc['e2_assign'][1]}주", f"C 학습 미션 배정 · {sc['e1_d7']}주차 A의 D7 1차 판정"),
@@ -1917,8 +1917,8 @@ def _t7_plan(rs: dict, g: dict, statuses: dict, plan: dict, ops: pd.DataFrame, b
              ("결정", f"{sc['decision']}주", "C의 D30 확인 · 확대·수정·중단 최종 결정")]
     html('<div class="ox-gantt">' + "".join(f'<div><em>{escape(a)}</em><b>{escape(w)}</b><span>{escape(t)}</span></div>'
                                             for a, w, t in weeks) + "</div>")
-    st.caption("RE:START 파일럿은 BM 단계와 별개로 병행한다 (목표 지표가 다름).")
-    with st.expander("RE:START 확대 · 수정 · 중단 기준 (4단계)"):
+    st.caption("신규·복귀 유저 정착 전략 파일럿은 BM 단계와 별개로 병행한다 (목표 지표가 다름).")
+    with st.expander("신규·복귀 유저 정착 전략 확대 · 수정 · 중단 기준 (4단계)"):
         table(["결과", "기준"], [[f"<b>{escape(d['result'])}</b>", escape(d["rule"])] for d in rs["decision_rules"]])
     with st.expander("대표 전략 A 요약 · 우선순위 · 개발·운영 비용 검산"):
         _cost_detail(rs, plan, ops)

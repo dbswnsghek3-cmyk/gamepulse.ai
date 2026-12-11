@@ -1,6 +1,6 @@
 """PUBG: NEW START — 신규 유저 정착(A 55%) · 휴면·복귀 유저 재활성화(B 35%) · BM 신뢰·수익성(C 10%) 사업PM 포트폴리오.
 
-구성 (오버워치 RE:START 와 같은 01~06 탭 · 같은 배지·차트 카드 규칙)
+구성 (오버워치 신규·복귀 유저 정착 전략 와 같은 01~06 탭 · 같은 배지·차트 카드 규칙)
 - 01 문제·결론 · 02 실제 유저 근거 · 03 원인 가설 · 04 해결책 데모 · 05 KPI·A/B 테스트 · 06 실행·사업 판단
 - 공식 사실·가정값·시연 데이터: data/pubg/newstart.json (계산은 gamepulse/sim/newstart_sim.py 한 곳)
 - 실제 유저 의견: 신규·BM = data/pubg/opinions.csv (Steam 리뷰 45건, 원본 그대로 · track 'B'는 BM → 화면에서 TRACK C)
@@ -314,7 +314,7 @@ def s1(ns: dict, ops: pd.DataFrame, plan: dict) -> None:
     _market(ns)
     fr = flag_rows(ns, ops, plan)
     html('<div class="pz-flags">'
-         + _flag("a", "대표 기획 ① 신규 유저 정착", "다음 경기 코치", "NEXT MATCH COACH", fr["coach"])
+         + _flag("a", "대표 기획 ① 신규 유저 정착", "다음 경기 코치", "경기 후 맞춤형 피드백", fr["coach"])
          + _flag("b", "대표 기획 ② 휴면 유저 복귀", "«야, 배그 한 판 할래?»", "복귀 캠페인", fr["camp"])
          + "</div>")
     _journey(ns)
@@ -642,13 +642,13 @@ def _lead(track: str, title: str, one: str) -> None:
 
 
 def demo_a1(ns: dict, rows: list) -> None:
-    _lead("A", "다음 경기 코치 · NEXT MATCH COACH", "경기 결과 → 고칠 행동 1개 → 다음 경기 → 달성 확인 → 성장 기록")
+    _lead("A", "다음 경기 코치 · 경기 후 맞춤형 피드백", "경기 결과 → 고칠 행동 1개 → 다음 경기 → 달성 확인 → 성장 기록")
     html(_brief(rows, "다음 경기 코치"))
     c0 = ns["coach"][0]
     html(flow_html([("경기 종료", f"예시 · {escape(c0['scene'])}"), ("문제 확인", escape(c0["improve"])),
                     ("다음 경기 목표", escape(c0["goal"].replace("다음 경기: ", ""))), ("목표 달성", escape(c0["hit"])),
                     ("성장 기록", "달성 1회 추가 → 다음 항목으로")],
-                   title=f"NEXT MATCH COACH · 한 경기의 흐름 (예시: {escape(c0['label'])} 상황 · 기획 시안 · 판정 데이터 공개 텔레메트리)", cls="dark", hl=2))
+                   title=f"경기 후 맞춤형 피드백 · 한 경기의 흐름 (예시: {escape(c0['label'])} 상황 · 기획 시안 · 판정 데이터 공개 텔레메트리)", cls="dark", hl=2))
     html(chips_html("검증할 KPI", [x.strip() for x in ns["pfk"]["A1"][2].split("·")], "kpi"))
     co = {c["label"]: c for c in ns["coach"]}
 
